@@ -1,0 +1,29 @@
+# Android & Gradle build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys & local secrets
+*.jks
+*.keystore
+signing.properties
+
+# Large binary AAR dependencies (downloaded from upstream releases)
+app/libs/*.aar
+app/libs/*.jar
+
+# Local release staging folder (upload to GitHub Releases instead of committing APKs)
+RELEASE_ASSETS/
+*.apk
+*.aab
+
+# OS noise
+.DS_Store
+Thumbs.db

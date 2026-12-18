@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:orientation="vertical">
+
+    <!-- Top Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#04070E"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Astralis logo"
+            android:src="@drawable/ic_sparkle" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:letterSpacing="0.06"
+                android:text="ASTRALIS // V2RAY CLIENT"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="STATUS: STANDBY // OFFLINE"
+                android:textColor="#94A3B8"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvProtoPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_card"
+            android:fontFamily="monospace"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
+            android:text="XHTTP • WS"
+            android:textColor="#E2E8F0"
+            android:textSize="9.5sp" />
+
+        <ImageView
+            android:id="@+id/ivSignalWave"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:alpha="0.55"
+            android:contentDescription="Signal indicator"
+            android:src="@drawable/ic_signal_wave" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#182235" />
+
+    <!-- Scrollable Main Body -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="14dp"
+            android:paddingBottom="16dp">
+
+            <!-- TAB 1: DASHBOARD -->
+            <LinearLayout
+                android:id="@+id/pageDashboard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Interactive Low-Power Saturn Hero (0 FPS when disconnected/hidden/screen-off) -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="312dp">
+
+                    <com.astralis.xcore.ui.SaturnHeroView
+                        android:id="@+id/saturnHero"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
+                    <LinearLayout
+                        android:id="@+id/saturnFaceButton"
+                        android:layout_width="210dp"
+                        android:layout_height="210dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_saturn_scrim"
+                        android:clickable="true"
+                        android:contentDescription="Connect or disconnect Saturn VPN"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp">
+
+                        <LinearLayout
+                            android:id="@+id/saturnStatusPill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_saturn_pill_off"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="7dp">
+
+                            <View
+                                android:id="@+id/saturnStatusDot"
+                                android:layout_width="7dp"
+                                android:layout_height="7dp"
+                                android:layout_marginEnd="7dp" />
+
+                            <TextView
+                                android:id="@+id/tvConnectLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:letterSpacing="0.08"
+                                android:shadowColor="#B8000000"
+                                android:shadowDx="0"
+                                android:shadowDy="1"
+                                android:shadowRadius="8"
+                                android:text="CONNECT"
+                                android:textColor="#EBEFF8"
+                                android:textSize="13.5sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvSubCue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:letterSpacing="0.16"
+                            android:shadowColor="#DD000000"
+                            android:shadowDx="0"
+                            android:shadowDy="1"
+                            android:shadowRadius="6"
+                            android:text="TAP TO CONNECT"
+                            android:textColor="#9EC4D1E8"
+                            android:textSize="9sp" />
+
+                        <LinearLayout
+                            android:id="@+id/saturnStatsBlock"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:alpha="0.46"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvNodeHost"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="middle"
+                                android:fontFamily="monospace"
+                                android:maxWidth="172dp"
+                                android:shadowColor="#EB000000"
+                                android:shadowDx="0"
+                                android:shadowDy="1"
+                                android:shadowRadius="8"
+                                android:singleLine="true"
+                                android:text="HOST: —"
+                                android:textColor="#E2E8F0"
+                                android:textSize="10.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvPing"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="monospace"
+                                android:paddingHorizontal="6dp"
+                                android:paddingVertical="1dp"
+                                android:shadowColor="#EB000000"
+                                android:shadowDx="0"
+                                android:shadowDy="1"
+                                android:shadowRadius="8"
+                                android:text="PING: -- ms"
+                                android:textColor="#34D399"
+                                android:textSize="10.5sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvUptime"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="monospace"
+                                android:shadowColor="#EB000000"
+                                android:shadowDx="0"
+                                android:shadowDy="1"
+                                android:shadowRadius="8"
+                                android:text="UPTIME: --:--:--"
+                                android:textColor="#F8FAFC"
+                                android:textSize="10.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvTraffic"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="monospace"
+                                android:shadowColor="#EB000000"
+                                android:shadowDx="0"
+                                android:shadowDy="1"
+                                android:shadowRadius="8"
+                                android:text="TRAFFIC: --"
+                                android:textColor="#67E8F9"
+                                android:textSize="10.5sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </FrameLayout>
+
+                <!-- Dual Speed Cards -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:orientation="vertical"
+                        android:padding="11dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="↓ DOWNLOAD"
+                            android:textColor="#94A3B8"
+                            android:textSize="9.5sp" />
+
+                        <TextView
+                            android:id="@+id/tvDlRate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 bps"
+                            android:textColor="#67E8F9"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <com.astralis.xcore.ui.SparklineView
+                            android:id="@+id/dlSpark"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:orientation="vertical"
+                        android:padding="11dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="↑ UPLOAD"
+                            android:textColor="#94A3B8"
+                            android:textSize="9.5sp" />
+
+                        <TextView
+                            android:id="@+id/tvUlRate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 bps"
+                            android:textColor="#C4B5FD"
+                            android:textSize="17sp"
+                            android:textStyle="bold" />
+
+                        <com.astralis.xcore.ui.SparklineView
+                            android:id="@+id/ulSpark"
+                            android:layout_width="match_parent"
+                            android:layout_height="30dp"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Quick Interstellar Nodes Preview -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:letterSpacing="0.08"
+                        android:text="COSMIC INTERSTELLAR NODES"
+                        android:textColor="#E2E8F0"
+                        android:textSize="10.5sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnPasteClipboard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:background="@drawable/bg_card"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="+ Paste"
+                        android:textAllCaps="false"
+                        android:textColor="#67E8F9"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/nodesContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- TAB 2: NODES -->
+            <LinearLayout
+                android:id="@+id/pageNodes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnNodesPaste"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1.35"
+                        android:background="@drawable/bg_card_active"
+                        android:text="+ Paste Sub / Link"
+                        android:textAllCaps="false"
+                        android:textColor="#67E8F9"
+                        android:textSize="11.5sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btnUpdateAllSubs"
+                        android:layout_width="0dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="2dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:text="↻ Update Subs"
+                        android:textAllCaps="false"
+                        android:textColor="#E2E8F0"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnPingAll"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:text="TCP Ping All"
+                        android:textAllCaps="false"
+                        android:textColor="#E2E8F0"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnRealDelayAll"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_marginStart="2dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_card"
+                        android:text="Real Delay All"
+                        android:textAllCaps="false"
+                        android:textColor="#34D399"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/allNodesContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- TAB 3: PROXIES -->
+            <LinearLayout
+                android:id="@+id/pageProxies"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.08"
+                        android:text="PROXY ROUTING MODE"
+                        android:textColor="#E2E8F0"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnModeRule"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_card_active"
+                            android:text="RULE"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnModeGlobal"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_marginHorizontal="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_card"
+                            android:text="GLOBAL"
+                            android:textColor="#94A3B8"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/btnModeDirect"
+                            android:layout_width="0dp"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_card"
+                            android:text="DIRECT"
+                            android:textColor="#94A3B8"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:letterSpacing="0.06"
+                        android:text="UPLOAD FIX MODE"
+                        android:textColor="#FCD34D"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Fixes uploads that send bytes without site confirmation (routeOnly sniffing, 256KB ordered chunks, tcpNoDelay, h2+http/1.1 ALPN)."
+                        android:textColor="#94A3B8"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnUploadFix"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_card_active"
+                        android:fontFamily="monospace"
+                        android:text="UPLOAD FIX: PACKET_UP"
+                        android:textColor="#FCD34D"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TAB 4: TELEMETRY -->
+            <LinearLayout
+                android:id="@+id/pageTelemetry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DOWNLOAD BANDWIDTH"
+                        android:textColor="#67E8F9"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <com.astralis.xcore.ui.SparklineView
+                        android:id="@+id/teleDlSpark"
+                        android:layout_width="match_parent"
+                        android:layout_height="84dp"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="UPLOAD BANDWIDTH"
+                        android:textColor="#C4B5FD"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <com.astralis.xcore.ui.SparklineView
+                        android:id="@+id/teleUlSpark"
+                        android:layout_width="match_parent"
+                        android:layout_height="84dp"
+                        android:layout_marginTop="8dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvEngineInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="14dp"
+                    android:text="Engine: Xray-core v26 (AndroidLibXrayLite)\nTUN: hev-socks5-tunnel"
+                    android:textColor="#CBD5E1"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- TAB 5: SETTINGS -->
+            <LinearLayout
+                android:id="@+id/pageSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BATTERY &amp; OLED OPTIMIZATION"
+                        android:textColor="#34D399"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="True #000000 OLED theme • Static Saturn hero (0% idle GPU) • 0 Hz background polling • GOMEMLIMIT=40MiB • loglevel=warning"
+                        android:textColor="#94A3B8"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnPowerProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_card_active"
+                        android:fontFamily="monospace"
+                        android:text="POWER: ULTRA ECO (3s / 0Hz bg)"
+                        android:textColor="#34D399"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NOTIFICATION &amp; CLEAN EXIT"
+                        android:textColor="#67E8F9"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Tap the notification body to disconnect (default) or open the app. Open &amp; Disconnect buttons stay available on the notification."
+                        android:textColor="#94A3B8"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnNotifTapAction"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_card_active"
+                        android:fontFamily="monospace"
+                        android:text="TAP NOTIF: DISCONNECT VPN"
+                        android:textColor="#67E8F9"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnNotifSpeed"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_card"
+                        android:fontFamily="monospace"
+                        android:text="NOTIF SPEED: OFF"
+                        android:textColor="#CBD5E1"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvCoreStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="4dp"
+                    android:padding="14dp"
+                    android:text="SOCKS5: 127.0.0.1:10808\nHTTP: 127.0.0.1:10809"
+                    android:textColor="#CBD5E1"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Bottom 5-Icon Navigation Bar -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#182235" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:background="#04070E"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/navDashboard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconDashboard"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Dashboard"
+                android:src="@drawable/ic_nav_dashboard" />
+
+            <TextView
+                android:id="@+id/lblDashboard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Dashboard"
+                android:textColor="#67E8F9"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navNodes"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconNodes"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Nodes"
+                android:src="@drawable/ic_nav_nodes" />
+
+            <TextView
+                android:id="@+id/lblNodes"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Nodes"
+                android:textColor="#94A3B8"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navProxies"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconProxies"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Proxies"
+                android:src="@drawable/ic_nav_proxies" />
+
+            <TextView
+                android:id="@+id/lblProxies"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Proxies"
+                android:textColor="#94A3B8"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navTelemetry"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconTelemetry"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Telemetry"
+                android:src="@drawable/ic_nav_telemetry" />
+
+            <TextView
+                android:id="@+id/lblTelemetry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Telemetry"
+                android:textColor="#94A3B8"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navSettings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/iconSettings"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="Settings"
+                android:src="@drawable/ic_nav_settings" />
+
+            <TextView
+                android:id="@+id/lblSettings"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="Settings"
+                android:textColor="#94A3B8"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
